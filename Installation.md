@@ -12,12 +12,20 @@
 [pipx](https://pipx.pypa.io) installs CLI tools in isolated environments with no dependency conflicts. This is the safest approach on macOS where the system Python is often too old or protected.
 
 ```bash
-# Install pipx (macOS)
+# macOS
 brew install pipx
-pipx ensurepath
 
-# Install pipx (Linux / Windows)
-pip install pipx
+# Linux
+sudo apt install pipx       # Debian / Ubuntu
+sudo dnf install pipx       # Fedora
+
+# Windows
+scoop install pipx          # or: winget install pipx
+
+# Universal fallback (any OS)
+pip install --user pipx
+
+pipx ensurepath             # add pipx to PATH (run once after install)
 ```
 
 Then install the scanner:
