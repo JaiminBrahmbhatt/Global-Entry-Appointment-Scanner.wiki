@@ -22,9 +22,13 @@ The server runs on stdio (standard MCP transport) and stays alive until killed.
 
 ---
 
-## Claude Desktop integration
+## Connecting to your AI tool
 
-Add the server to your Claude Desktop config:
+The MCP server works with any MCP-compatible client. The config snippet is the same across all of them — just drop it in the right file, then restart the app.
+
+---
+
+### Claude Desktop
 
 **macOS:** `~/Library/Application Support/Claude/claude_desktop_config.json`
 **Windows:** `%APPDATA%\Claude\claude_desktop_config.json`
@@ -40,7 +44,73 @@ Add the server to your Claude Desktop config:
 }
 ```
 
-Restart Claude Desktop after saving. The tools will be available in every conversation.
+---
+
+### Cursor
+
+`~/.cursor/mcp.json`
+
+```json
+{
+  "mcpServers": {
+    "global-entry-scanner": {
+      "command": "global-entry-scanner",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+---
+
+### Windsurf
+
+`~/.codeium/windsurf/mcp_config.json`
+
+```json
+{
+  "mcpServers": {
+    "global-entry-scanner": {
+      "command": "global-entry-scanner",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+---
+
+### VS Code (GitHub Copilot)
+
+`.vscode/mcp.json` in your workspace, or in your user settings:
+
+```json
+{
+  "mcpServers": {
+    "global-entry-scanner": {
+      "command": "global-entry-scanner",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+---
+
+### Gemini CLI
+
+`~/.gemini/settings.json`
+
+```json
+{
+  "mcpServers": {
+    "global-entry-scanner": {
+      "command": "global-entry-scanner",
+      "args": ["mcp"]
+    }
+  }
+}
+```
 
 ---
 
