@@ -107,8 +107,6 @@ Start the MCP server for AI agent integration.
 global-entry-scanner mcp
 ```
 
-Requires the `[mcp]` extra: `pipx install "global-entry-scanner[mcp]"`.
-
 See [MCP Server](MCP-Server) for details.
 
 ---

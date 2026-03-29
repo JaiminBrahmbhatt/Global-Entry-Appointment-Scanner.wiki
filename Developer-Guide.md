@@ -12,7 +12,7 @@ cd Global-Entry-Appointment-Scanner
 
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -e ".[all,dev]"
+pip install -e ".[dev]"
 ```
 
 ---
@@ -62,9 +62,9 @@ global_entry_scanner/
 │   ├── email.py       — Gmail SMTP
 │   ├── discord.py     — Discord webhook
 │   ├── slack.py       — Slack webhook
-│   └── sms.py         — Twilio (optional dep, graceful ImportError fallback)
+│   └── sms.py         — Twilio SMS
 ├── cli.py             — Click CLI (setup, scan, locations, mcp commands)
-└── mcp_server.py      — FastMCP server (optional [mcp] extra)
+└── mcp_server.py      — FastMCP server
 ```
 
 ---
@@ -80,8 +80,6 @@ global_entry_scanner/
 **Retry logic** — `Scanner._get()` retries up to 3 times with exponential backoff on 5xx/network errors; raises immediately on 4xx. `fetch_appointments` only catches 404 (returns `[]`); all other errors propagate to `check_once` which records them in `ScanResult.error`.
 
 **Concurrent notifications** — `_notify_all()` uses `ThreadPoolExecutor`. Failures are logged per-channel and never re-raised.
-
-**Optional deps** — `sms.py` does a top-level `try/except ImportError` for `twilio`. `mcp_server.py` is only imported when the `mcp` extra is installed. Both have `warn_unused_ignores = false` mypy overrides because the except branches are unreachable when deps are installed.
 
 ---
 

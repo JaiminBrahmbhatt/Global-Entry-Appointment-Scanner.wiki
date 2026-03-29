@@ -31,23 +31,7 @@ pipx ensurepath             # add pipx to PATH (run once after install)
 Then install the scanner:
 
 ```bash
-# Core package (console + email notifications)
 pipx install global-entry-scanner
-
-# With Discord support
-pipx install "global-entry-scanner[discord]"
-
-# With Slack support
-pipx install "global-entry-scanner[slack]"
-
-# With Twilio SMS support
-pipx install "global-entry-scanner[sms]"
-
-# With MCP server for AI agents
-pipx install "global-entry-scanner[mcp]"
-
-# Everything at once
-pipx install "global-entry-scanner[all]"
 ```
 
 > **macOS note:** Avoid `pip3 install` outside a virtual environment. Homebrew's Python will reject system-wide installs with an "externally-managed-environment" error, and the default macOS Python is 3.9 (too old). `pipx` handles this automatically.
@@ -61,8 +45,6 @@ python3 -m venv .venv
 source .venv/bin/activate   # Windows: .venv\Scripts\activate
 
 pip install global-entry-scanner
-# or with extras:
-pip install "global-entry-scanner[all]"
 ```
 
 ---
@@ -87,15 +69,3 @@ pipx upgrade global-entry-scanner
 pip install --upgrade global-entry-scanner
 ```
 
----
-
-## Optional extras summary
-
-| Extra | What it adds | Install flag |
-|-------|-------------|--------------|
-| *(none)* | Console + email notifications | `global-entry-scanner` |
-| `discord` | Discord webhook notifier | `[discord]` |
-| `slack` | Slack webhook notifier | `[slack]` |
-| `sms` | Twilio SMS notifier | `[sms]` |
-| `mcp` | MCP server for AI agent integration | `[mcp]` |
-| `all` | Everything above | `[all]` |

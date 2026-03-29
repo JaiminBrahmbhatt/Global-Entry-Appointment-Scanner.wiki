@@ -7,7 +7,7 @@ The MCP (Model Context Protocol) server lets AI assistants — Claude Desktop, C
 ## Install
 
 ```bash
-pipx install "global-entry-scanner[mcp]"
+pipx install global-entry-scanner
 ```
 
 ---
@@ -187,7 +187,7 @@ Once the MCP server is connected:
 - Run `which global-entry-scanner` to confirm the path, then check it matches what's in your config
 - Fully quit and relaunch Claude Desktop (not just close the window)
 
-**`ImportError: No module named 'mcp'`:**
+**`ImportError: No module named 'mcp'`:** Reinstall to ensure you have the latest version:
 ```bash
-pipx install "global-entry-scanner[mcp]"
+pipx reinstall global-entry-scanner
 ```

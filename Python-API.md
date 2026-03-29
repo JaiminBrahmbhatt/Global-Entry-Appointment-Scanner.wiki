@@ -92,23 +92,17 @@ EmailNotifier(from_email="you@gmail.com", to_email="you@gmail.com", password="ap
 
 ### `DiscordNotifier`
 
-Requires `global-entry-scanner[discord]`.
-
 ```python
 DiscordNotifier(webhook_url="https://discord.com/api/webhooks/...")
 ```
 
 ### `SlackNotifier`
 
-Requires `global-entry-scanner[slack]`.
-
 ```python
 SlackNotifier(webhook_url="https://hooks.slack.com/services/...")
 ```
 
 ### `SMSNotifier`
-
-Requires `global-entry-scanner[sms]`.
 
 ```python
 SMSNotifier(

@@ -61,12 +61,6 @@ Sends a message to a Discord channel via an Incoming Webhook.
 webhook_url = "https://discord.com/api/webhooks/1234567890/xxxxxxxxxxxxxxxxxxxx"
 ```
 
-**Install:**
-
-```bash
-pipx install "global-entry-scanner[discord]"
-```
-
 ---
 
 ## Slack
@@ -86,12 +80,6 @@ Sends a message to a Slack channel via an Incoming Webhook.
 ```toml
 [notifications.slack]
 webhook_url = "https://hooks.slack.com/services/T00000000/B00000000/xxxxxxxxxxxxxxxxxxxx"
-```
-
-**Install:**
-
-```bash
-pipx install "global-entry-scanner[slack]"
 ```
 
 ---
@@ -119,12 +107,6 @@ to_number   = "+12125551234"   # your personal number
 ```
 
 Phone numbers must be in **E.164 format**: `+` followed by country code and number, no spaces or dashes.
-
-**Install:**
-
-```bash
-pipx install "global-entry-scanner[sms]"
-```
 
 ---
 
