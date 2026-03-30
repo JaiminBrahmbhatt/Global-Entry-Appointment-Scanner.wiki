@@ -29,9 +29,11 @@ ids = [5001, 5140]     # enrollment center IDs — run `global-entry-scanner loc
 enabled = true         # print notifications to the terminal
 
 [notifications.email]
-from_email = "you@gmail.com"
-to_email   = "you@gmail.com"
-password   = "your-gmail-app-password"
+from_email = "you@example.com"
+to_email   = "you@example.com"
+password   = "your-password-or-app-password"
+smtp_host  = "smtp.gmail.com"
+smtp_port  = 587
 
 [notifications.discord]
 webhook_url = "https://discord.com/api/webhooks/1234567890/xxxx"
@@ -74,13 +76,17 @@ Prints slot notifications directly to the terminal. No credentials needed.
 
 ### `[notifications.email]`
 
-Sends notifications via Gmail SMTP.
+Sends notifications via SMTP (port 587, STARTTLS). Works with any provider.
 
-| Key | Description |
-|-----|-------------|
-| `from_email` | Gmail address to send from |
-| `to_email` | Address to deliver notifications to (can be the same) |
-| `password` | [Gmail App Password](https://myaccount.google.com/apppasswords) — not your account password |
+| Key | Default | Description |
+|-----|---------|-------------|
+| `from_email` | — | Email address to send from |
+| `to_email` | — | Address to deliver notifications to (can be the same) |
+| `password` | — | Password or app password for SMTP auth |
+| `smtp_host` | `smtp.gmail.com` | SMTP server hostname |
+| `smtp_port` | `587` | SMTP server port |
+
+See [Notification Channels → Email](Notification-Channels#email) for per-provider credential instructions.
 
 ### `[notifications.discord]`
 

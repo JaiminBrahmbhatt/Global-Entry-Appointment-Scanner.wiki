@@ -21,25 +21,37 @@ enabled = true
 
 ## Email
 
-Sends notifications via Gmail SMTP (port 587, STARTTLS).
+Sends notifications via SMTP (port 587, STARTTLS). Works with any email provider.
 
 ### Setup
 
-1. Enable [2-Step Verification](https://myaccount.google.com/security) on your Google account (required for App Passwords)
-2. Go to [myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords)
-3. Under "App name", type anything (e.g. `global-entry-scanner`) and click **Create**
-4. Copy the 16-character password shown — you won't see it again
+Run `global-entry-scanner setup` and select **email**. You'll be prompted to pick your provider — the SMTP host and port are filled in automatically. For **Other**, you'll enter the host and port manually.
+
+**Supported providers and the credential they require:**
+
+| Provider | SMTP host | Credential |
+|---|---|---|
+| Gmail | smtp.gmail.com | [App password](https://myaccount.google.com/apppasswords) (required if 2-Step Verification is on) |
+| Outlook / Hotmail | smtp.office365.com | Password or app password |
+| Yahoo Mail | smtp.mail.yahoo.com | [App password](https://login.yahoo.com/myaccount/security/) (required) |
+| iCloud Mail | smtp.mail.me.com | [App-specific password](https://appleid.apple.com/account/manage) |
+| Zoho Mail | smtp.zoho.com | Password |
+| Other | your SMTP host | SMTP password |
 
 **Config:**
 
 ```toml
 [notifications.email]
-from_email = "you@gmail.com"
-to_email   = "you@gmail.com"
-password   = "abcd efgh ijkl mnop"   # 16-char App Password (spaces OK)
+from_email = "you@example.com"
+to_email   = "you@example.com"
+password   = "your-password-or-app-password"
+smtp_host  = "smtp.gmail.com"   # set automatically by setup
+smtp_port  = 587                # set automatically by setup
 ```
 
 > `from_email` and `to_email` can be the same address.
+
+**Existing configs** without `smtp_host`/`smtp_port` continue to work — they default to `smtp.gmail.com:587`.
 
 ---
 
