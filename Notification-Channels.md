@@ -31,7 +31,7 @@ Run `global-entry-scanner setup` and select **email**. You'll be prompted to pic
 
 | Provider | SMTP host | Credential |
 |---|---|---|
-| Gmail | smtp.gmail.com | [App password](https://myaccount.google.com/apppasswords) (required if 2-Step Verification is on) |
+| Gmail | smtp.gmail.com | [App password](https://support.google.com/accounts/answer/185833) (required if 2-Step Verification is on) |
 | Outlook / Hotmail | smtp.office365.com | Password or app password |
 | Yahoo Mail | smtp.mail.yahoo.com | [App password](https://login.yahoo.com/myaccount/security/) (required) |
 | iCloud Mail | smtp.mail.me.com | [App-specific password](https://appleid.apple.com/account/manage) |
